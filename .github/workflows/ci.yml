@@ -1,0 +1,55 @@
+name: Friends
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  # Sites go down without anyone touching this repo, so check them weekly too
+  schedule:
+    - cron: "0 0 * * 1" # Mondays 00:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # Formatting, entry validation (required fields, https:// links) and the
+  # generated fragment, uploaded so it can be downloaded from the run page
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - uses: nixbuild/nix-quick-install-action@v35
+      - uses: Mic92/hestia@v3
+
+      - name: Check formatting
+        run: nix fmt -- --check flake.nix
+
+      - name: Validate entries
+        run: nix flake check
+
+      - name: Generate friends.html
+        run: nix run . > friends.html
+
+      - name: Upload friends.html
+        uses: actions/upload-artifact@v4
+        with:
+          name: friends-html
+          path: friends.html
+
+  # Kept as a separate job, so a friend's site being down shows up on its own
+  # and doesn't hide whether the list itself is valid
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - uses: nixbuild/nix-quick-install-action@v35
+      - uses: Mic92/hestia@v3
+
+      - name: Check every friend's site
+        run: nix run .#check
