@@ -26,6 +26,13 @@
           icon = "https://observatoryx.vercel.app/_astro/IMG_7218.B5FsYGDl_1NB5Au.webp";
           description = "El pueblo unido jamás será vencido.";
         }
+        {
+          name = "Ventus Uta";
+          url = "https://ventusuta.com/";
+          icon = "https://ventusuta.com/apple-touch-icon.png";
+          description = "Lay down your pieces and let’s begin.";
+          rss = "https://ventusuta.com/rss.xml";
+        }
         # Add entry like this
         # then run `nix fmt flake.nix`
         # {
