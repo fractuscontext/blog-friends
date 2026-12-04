@@ -33,6 +33,12 @@
           description = "Lay down your pieces and let’s begin.";
           rss = "https://ventusuta.com/rss.xml";
         }
+        {
+          name = "Clem's Blog";
+          url = "https://blog.hly0928.com/";
+          icon = "https://blog.hly0928.com/favicon.svg";
+          rss = "https://blog.hly0928.com/rss.xml";
+        }
         # Add entry like this
         # then run `nix fmt flake.nix`
         # {
